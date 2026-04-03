@@ -1,0 +1,5 @@
+FROM node:18
+WORKDIR /testbed
+COPY . .
+RUN npm install --no-audit --progress=false
+CMD ["sh", "-c", "CI=true npm test -- --reporter spec --full-trace --timeout 60000"]
